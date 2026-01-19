@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="th" class="h-full">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Challenge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/_sdk/element_sdk.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Sarabun:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @view-transition {
+            navigation: auto;
+        }
+    </style>
+    <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full bg-slate-900 text-slate-100">
+    <div id="app" class="h-full w-full overflow-auto"><!-- Main Menu -->
+        <div id="main-menu" class="min-h-full flex items-center justify-center p-4">
+            <div class="terminal-window rounded-xl w-full max-w-lg">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">terminal</span>
+                </div>
+                <div class="p-8 text-center">
+                    <div class="mb-2 text-blue-400 code-font text-sm">
+                        &gt; ./start_challenge
+                    </div>
+                    <h1 id="app-title" class="text-3xl font-bold mb-2 text-white">C Programming Challenge</h1>
+                    <p class="text-slate-400 mb-8">ทดสอบทักษะการเขียนโปรแกรมภาษา C</p>
+                    <div class="space-y-4"><button onclick="showGameSelect()"
+                            class="menu-btn w-full py-4 px-6 rounded-lg text-white font-semibold text-lg flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z">
+                                </path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg> เริ่มเกม </button> <button onclick="showScreen('howtoplay')"
+                            class="secondary-btn w-full py-4 px-6 rounded-lg text-white font-semibold text-lg flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z">
+                                </path>
+                            </svg> วิธีเล่น </button> <button onclick="showScreen('creator')"
+                            class="secondary-btn w-full py-4 px-6 rounded-lg text-white font-semibold text-lg flex items-center justify-center gap-3">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                            </svg> ผู้จัดทำ </button>
+                    </div>
+                    <div class="mt-8 text-slate-500 text-sm code-font"><span class="text-green-400">$</span> version
+                        1.0.0
+                    </div>
+                </div>
+            </div>
+        </div><!-- Game Select -->
+        <div id="game-select" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-lg fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">select_game</span>
+                </div>
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-white">เลือกโหมดเกม</h2>
+                    <div class="space-y-4"><button onclick="selectGame('logic')"
+                            class="w-full p-6 rounded-lg border-2 border-slate-600 hover:border-blue-500 bg-slate-800/50 hover:bg-slate-800 transition-all text-left">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor"
+                                        viewbox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">C Logic Challenge</h3>
+                                    <p class="text-slate-400 text-sm">เกมตอบคำถามตรรกะภาษา C แบบไม่จำกัดเวลา
+                                        เน้นความเข้าใจและการวิเคราะห์</p>
+                                </div>
+                            </div>
+                        </button> <button onclick="selectGame('speed')"
+                            class="w-full p-6 rounded-lg border-2 border-slate-600 hover:border-orange-500 bg-slate-800/50 hover:bg-slate-800 transition-all text-left">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor"
+                                        viewbox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Coding Speed Quiz</h3>
+                                    <p class="text-slate-400 text-sm">เกมตอบคำถามแบบเร็ว คล้าย Kahoot
+                                        เน้นความเร็วในการตอบ</p>
+                                </div>
+                            </div>
+                        </button> <button onclick="selectGame('typing')"
+                            class="w-full p-6 rounded-lg border-2 border-slate-600 hover:border-purple-500 bg-slate-800/50 hover:bg-slate-800 transition-all text-left">
+                            <div class="flex items-start gap-4">
+                                <div
+                                    class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor"
+                                        viewbox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white mb-1">Code Typing Challenge</h3>
+                                    <p class="text-slate-400 text-sm">เกมฝึกพิมพ์และแก้ไขโค้ดภาษา C
+                                        เน้นความถูกต้องของโค้ด</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div><button onclick="showScreen('main-menu')"
+                        class="mt-6 w-full py-3 px-6 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg> กลับเมนูหลัก </button>
+                </div>
+            </div>
+        </div><!-- Typing Game Setup -->
+        <div id="typing-setup" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-lg fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">game_config</span>
+                </div>
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-white">Code Typing Challenge</h2>
+                    <div class="mb-6"><label class="block text-slate-300 font-semibold mb-3">เลือกระดับความยาก</label>
+                        <div class="grid grid-cols-2 gap-3"><button onclick="setTypingDifficulty('beginner')"
+                                id="typing-diff-beginner"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-green-500 bg-slate-800/50 transition-all">
+                                <div class="text-green-400 font-bold mb-1">
+                                    Beginner
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    โค้ดสั้น พื้นฐาน
+                                </div>
+                            </button> <button onclick="setTypingDifficulty('intermediate')"
+                                id="typing-diff-intermediate"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-yellow-500 bg-slate-800/50 transition-all">
+                                <div class="text-yellow-400 font-bold mb-1">
+                                    Intermediate
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    โค้ดยาวขึ้น
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-8"><label class="block text-slate-300 font-semibold mb-3">เลือกจำนวนข้อ</label>
+                        <div class="grid grid-cols-2 gap-3"><button onclick="setTypingQuestionCount(5)"
+                                id="typing-count-5"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-purple-500 bg-slate-800/50 transition-all">
+                                <div class="text-purple-400 font-bold text-xl">
+                                    5
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    ข้อ
+                                </div>
+                            </button> <button onclick="setTypingQuestionCount(10)" id="typing-count-10"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-purple-500 bg-slate-800/50 transition-all">
+                                <div class="text-purple-400 font-bold text-xl">
+                                    10
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    ข้อ
+                                </div>
+                            </button>
+                        </div>
+                    </div><button onclick="startTypingGame()" id="start-typing-btn"
+                        class="menu-btn w-full py-4 px-6 rounded-lg text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled> เริ่มเกม </button> <button onclick="showGameSelect()"
+                        class="mt-4 w-full py-3 px-6 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg> กลับ </button>
+                </div>
+            </div>
+        </div><!-- Logic Game Setup -->
+        <div id="logic-setup" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-lg fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">game_config</span>
+                </div>
+                <div class="p-8">
+                    <h2 class="text-2xl font-bold mb-6 text-center text-white">C Logic Challenge</h2>
+                    <div class="mb-6"><label class="block text-slate-300 font-semibold mb-3">เลือกระดับความยาก</label>
+                        <div class="grid grid-cols-2 gap-3"><button onclick="setDifficulty('beginner')"
+                                id="diff-beginner"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-green-500 bg-slate-800/50 transition-all">
+                                <div class="text-green-400 font-bold mb-1">
+                                    Beginner
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    โจทย์พื้นฐาน
+                                </div>
+                            </button> <button onclick="setDifficulty('intermediate')" id="diff-intermediate"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-yellow-500 bg-slate-800/50 transition-all">
+                                <div class="text-yellow-400 font-bold mb-1">
+                                    Intermediate
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    โจทย์ระดับกลาง
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mb-8"><label class="block text-slate-300 font-semibold mb-3">เลือกจำนวนข้อ</label>
+                        <div class="grid grid-cols-2 gap-3"><button onclick="setQuestionCount(5)" id="count-5"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-blue-500 bg-slate-800/50 transition-all">
+                                <div class="text-blue-400 font-bold text-xl">
+                                    5
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    ข้อ
+                                </div>
+                            </button> <button onclick="setQuestionCount(10)" id="count-10"
+                                class="p-4 rounded-lg border-2 border-slate-600 hover:border-blue-500 bg-slate-800/50 transition-all">
+                                <div class="text-blue-400 font-bold text-xl">
+                                    10
+                                </div>
+                                <div class="text-slate-400 text-sm">
+                                    ข้อ
+                                </div>
+                            </button>
+                        </div>
+                    </div><button onclick="startLogicGame()" id="start-logic-btn"
+                        class="menu-btn w-full py-4 px-6 rounded-lg text-white font-semibold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                        disabled> เริ่มเกม </button> <button onclick="showGameSelect()"
+                        class="mt-4 w-full py-3 px-6 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg> กลับ </button>
+                </div>
+            </div>
+        </div><!-- Logic Game Play -->
+        <div id="logic-game" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-2xl fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="terminal-dot bg-red-500"></div>
+                        <div class="terminal-dot bg-yellow-500"></div>
+                        <div class="terminal-dot bg-green-500"></div><span
+                            class="ml-4 text-slate-400 text-sm code-font">c_logic_challenge</span>
+                    </div>
+                    <div class="text-slate-400 text-sm">
+                        ข้อ <span id="current-q" class="text-blue-400 font-bold">1</span> / <span id="total-q">5</span>
+                    </div>
+                </div><!-- Progress Bar -->
+                <div class="h-1 bg-slate-700">
+                    <div id="progress-bar" class="progress-bar h-full bg-blue-500" style="width: 0%"></div>
+                </div>
+                <div class="p-6">
+                    <div id="question-container"><!-- Question will be inserted here -->
+                    </div>
+                    <div class="mt-6 flex justify-between items-center">
+                        <div class="text-slate-400 text-sm" id="question-type-label"></div><button
+                            onclick="nextQuestion()" id="next-btn"
+                            class="menu-btn py-3 px-8 rounded-lg text-white font-semibold flex items-center gap-2">
+                            ข้อถัดไป
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+        </div><!-- Typing Game Play -->
+        <div id="typing-game" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-3xl fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="terminal-dot bg-red-500"></div>
+                        <div class="terminal-dot bg-yellow-500"></div>
+                        <div class="terminal-dot bg-green-500"></div><span
+                            class="ml-4 text-slate-400 text-sm code-font">code_editor</span>
+                    </div>
+                    <div class="text-slate-400 text-sm">
+                        ข้อ <span id="typing-current-q" class="text-purple-400 font-bold">1</span> / <span
+                            id="typing-total-q">5</span>
+                    </div>
+                </div><!-- Progress Bar -->
+                <div class="h-1 bg-slate-700">
+                    <div id="typing-progress-bar" class="progress-bar h-full bg-purple-500" style="width: 0%"></div>
+                </div>
+                <div class="p-6">
+                    <div id="typing-question-container"><!-- Question will be inserted here -->
+                    </div>
+                    <div class="mt-6"><label class="block text-slate-300 font-semibold mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg> พิมพ์โค้ดของคุณที่นี่ </label> <textarea id="code-input"
+                            class="w-full h-48 p-4 rounded-lg bg-slate-900 border-2 border-slate-600 focus:border-purple-500 focus:outline-none text-green-400 code-font text-sm resize-none"
+                            placeholder="พิมพ์โค้ด C ของคุณที่นี่..."></textarea>
+                        <div id="typing-feedback" class="mt-2 text-sm hidden"></div>
+                    </div>
+                    <div class="mt-6 flex justify-between items-center gap-3">
+                        <div class="text-slate-400 text-sm" id="typing-question-type"></div>
+                        <div class="flex gap-3"><button onclick="checkTypingAnswer()" id="check-btn"
+                                class="secondary-btn py-3 px-6 rounded-lg text-white font-semibold flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg> ตรวจคำตอบ </button> <button onclick="nextTypingQuestion()" id="typing-next-btn"
+                                class="menu-btn py-3 px-6 rounded-lg text-white font-semibold flex items-center gap-2 hidden">
+                                ข้อถัดไป
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                                </svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- Speed Quiz Game -->
+        <div id="speed-game" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-2xl fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="terminal-dot bg-red-500"></div>
+                        <div class="terminal-dot bg-yellow-500"></div>
+                        <div class="terminal-dot bg-green-500"></div><span
+                            class="ml-4 text-slate-400 text-sm code-font">speed_quiz</span>
+                    </div>
+                    <div class="text-slate-400 text-sm">
+                        ข้อ <span id="speed-current-q" class="text-orange-400 font-bold">1</span> / 10
+                    </div>
+                </div><!-- Timer Bar -->
+                <div class="h-2 bg-slate-700">
+                    <div id="timer-bar" class="timer-bar h-full bg-orange-500" style="width: 100%"></div>
+                </div>
+                <div class="p-6">
+                    <div id="speed-phase" class="text-center mb-4"><span id="phase-text"
+                            class="text-orange-400 font-bold text-lg pulse-animation">อ่านคำถาม...</span> <span
+                            id="countdown-text" class="text-white font-bold text-2xl ml-2">5</span>
+                    </div>
+                    <div id="speed-question-container"><!-- Question will be inserted here -->
+                    </div>
+                    <div id="speed-options" class="mt-6 grid grid-cols-2 gap-3 hidden">
+                        <!-- Options will be inserted here -->
+                    </div>
+                </div>
+            </div>
+        </div><!-- Results Screen -->
+        <div id="results" class="min-h-full p-4 hidden">
+            <div class="max-w-3xl mx-auto">
+                <div class="terminal-window rounded-xl fade-in">
+                    <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                        <div class="terminal-dot bg-red-500"></div>
+                        <div class="terminal-dot bg-yellow-500"></div>
+                        <div class="terminal-dot bg-green-500"></div><span
+                            class="ml-4 text-slate-400 text-sm code-font">results</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-bold text-white mb-4">ผลการทดสอบ</h2>
+                            <div class="inline-block p-6 rounded-xl bg-slate-800 border border-slate-600">
+                                <div class="text-5xl font-bold mb-2" id="score-display">
+                                    0/5
+                                </div>
+                                <div class="text-slate-400" id="score-percent">
+                                    0%
+                                </div>
+                                <div id="speed-total-score" class="text-orange-400 font-bold mt-2 hidden"></div>
+                            </div>
+                        </div>
+                        <div id="results-list" class="space-y-4 mb-8"><!-- Results will be inserted here -->
+                        </div>
+                        <div class="flex gap-4 justify-center"><button onclick="playAgain()"
+                                class="menu-btn py-3 px-8 rounded-lg text-white font-semibold"> เล่นอีกครั้ง </button>
+                            <button onclick="showScreen('main-menu')"
+                                class="secondary-btn py-3 px-8 rounded-lg text-white font-semibold"> กลับเมนูหลัก
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div><!-- How to Play -->
+        <div id="howtoplay" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-2xl fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">how_to_play</span>
+                </div>
+                <div class="p-6 max-h-96 overflow-y-auto">
+                    <h2 class="text-2xl font-bold mb-6 text-white">วิธีเล่น</h2>
+                    <div class="space-y-6">
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <h3 class="text-blue-400 font-bold text-lg mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z">
+                                    </path>
+                                </svg> C Logic Challenge
+                            </h3>
+                            <ul class="text-slate-300 space-y-2 text-sm">
+                                <li>• เลือกระดับความยาก: Beginner หรือ Intermediate</li>
+                                <li>• เลือกจำนวนข้อ: 5 หรือ 10 ข้อ</li>
+                                <li>• อ่านโจทย์และเลือกคำตอบที่ถูกต้อง</li>
+                                <li>• สามารถเปลี่ยนคำตอบได้ก่อนกด "ข้อถัดไป"</li>
+                                <li>• ตอบถูก +1 คะแนน, ตอบผิด 0 คะแนน</li>
+                                <li>• เฉลยจะแสดงหลังจบเกมเท่านั้น</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <h3 class="text-orange-400 font-bold text-lg mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg> Coding Speed Quiz
+                            </h3>
+                            <ul class="text-slate-300 space-y-2 text-sm">
+                                <li>• เกมมีทั้งหมด 10 ข้อ</li>
+                                <li>• แต่ละข้อมี 2 ช่วงเวลา:</li>
+                                <li class="ml-4">- อ่านคำถาม: 5 วินาที (ยังไม่ให้ตอบ)</li>
+                                <li class="ml-4">- ตอบคำถาม: 3 วินาที (เลือกคำตอบได้)</li>
+                                <li>• เลือกคำตอบได้ครั้งเดียว ไม่สามารถเปลี่ยนได้</li>
+                                <li>• ตอบเร็วได้คะแนนมาก ตอบช้าได้คะแนนน้อย</li>
+                                <li>• หมดเวลาได้ 0 คะแนน</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <h3 class="text-purple-400 font-bold text-lg mb-3 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg> Code Typing Challenge
+                            </h3>
+                            <ul class="text-slate-300 space-y-2 text-sm">
+                                <li>• เลือกระดับความยาก: Beginner หรือ Intermediate</li>
+                                <li>• เลือกจำนวนข้อ: 5 หรือ 10 ข้อ</li>
+                                <li>• มี 3 ประเภทคำถาม:</li>
+                                <li class="ml-4">- แก้ไขโค้ดที่ผิด</li>
+                                <li class="ml-4">- เขียนโค้ดจากโจทย์</li>
+                                <li class="ml-4">- เติมโค้ดที่หายไป</li>
+                                <li>• ไม่จำกัดเวลา เน้นความถูกต้อง</li>
+                                <li>• กด "ตรวจคำตอบ" เมื่อพิมพ์เสร็จ</li>
+                                <li>• ตอบถูก +1 คะแนน, ตอบผิด 0 คะแนน</li>
+                                <li>• เฉลยจะแสดงหลังจบเกมเท่านั้น</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <h3 class="text-green-400 font-bold text-lg mb-3">รูปแบบคำถาม</h3>
+                            <ul class="text-slate-300 space-y-2 text-sm">
+                                <li>• ดูโค้ดแล้วทายผลลัพธ์</li>
+                                <li>• ดูผลลัพธ์แล้วเลือกโค้ดที่ถูกต้อง</li>
+                                <li>• เติมเครื่องหมายทางคณิตศาสตร์</li>
+                                <li>• คำนวณค่าตัวแปร</li>
+                                <li>• คำถามเกี่ยวกับ mod (%)</li>
+                            </ul>
+                        </div>
+                    </div><button onclick="showScreen('main-menu')"
+                        class="mt-6 w-full py-3 px-6 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg> กลับเมนูหลัก </button>
+                </div>
+            </div>
+        </div><!-- Creator -->
+        <div id="creator" class="min-h-full flex items-center justify-center p-4 hidden">
+            <div class="terminal-window rounded-xl w-full max-w-lg fade-in">
+                <div class="terminal-header px-4 py-3 rounded-t-xl flex items-center gap-2">
+                    <div class="terminal-dot bg-red-500"></div>
+                    <div class="terminal-dot bg-yellow-500"></div>
+                    <div class="terminal-dot bg-green-500"></div><span
+                        class="ml-4 text-slate-400 text-sm code-font">creator_info</span>
+                </div>
+                <div class="p-8 text-center">
+                    <div
+                        class="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                        <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-6 text-white">ผู้จัดทำ</h2>
+                    <div class="space-y-4 text-left">
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <div class="text-slate-400 text-sm mb-1">
+                                ชื่อ-นามสกุล
+                            </div>
+                            <div class="text-white font-semibold">
+                                นายจิตภัทร ลุนนำโรง
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <div class="text-slate-400 text-sm mb-1">
+                                ระดับชั้น
+                            </div>
+                            <div class="text-white font-semibold">
+                                ปวส.1
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <div class="text-slate-400 text-sm mb-1">
+                                แผนก
+                            </div>
+                            <div class="text-white font-semibold">
+                                เทคโนโลยีสารสนเทศ
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-lg bg-slate-800 border border-slate-600">
+                            <div class="text-slate-400 text-sm mb-1">
+                                สถานศึกษา
+                            </div>
+                            <div class="text-white font-semibold">
+                                วิทยาลัยอาชีวศึกษาร้อยเอ็ด
+                            </div>
+                        </div>
+                    </div><button onclick="showScreen('main-menu')"
+                        class="mt-6 w-full py-3 px-6 rounded-lg text-slate-400 hover:text-white hover:bg-slate-700 transition-all flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg> กลับเมนูหลัก </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>(function () { function c() { var b = a.contentDocument || a.contentWindow.document; if (b) { var d = b.createElement('script'); d.innerHTML = "window.__CF$cv$params={r:'9c05177a3582a1ba',t:'MTc2ODgxMjcwMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);"; b.getElementsByTagName('head')[0].appendChild(d) } } if (document.body) { var a = document.createElement('iframe'); a.height = 1; a.width = 1; a.style.position = 'absolute'; a.style.top = 0; a.style.left = 0; a.style.border = 'none'; a.style.visibility = 'hidden'; document.body.appendChild(a); if ('loading' !== document.readyState) c(); else if (window.addEventListener) document.addEventListener('DOMContentLoaded', c); else { var e = document.onreadystatechange || function () { }; document.onreadystatechange = function (b) { e(b); 'loading' !== document.readyState && (document.onreadystatechange = e, c()) } } } })();</script>
+</body>
+
+</html>
